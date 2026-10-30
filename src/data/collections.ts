@@ -81,15 +81,6 @@ import randa_mural_oryza_grain from "@/assets/collections/artisan/randa/randa_mu
 import randa_mural_terracotta from "@/assets/collections/artisan/randa/randa_mural_terracotta.webp";
 import randa_mural_vert_sec from "@/assets/collections/artisan/randa/randa_mural_vert_sec.webp";
 
-import risco_montaje from "@/assets/collections/artisan/risco/risco_montaje.webp";
-import risco_mural_black from "@/assets/collections/artisan/risco/risco_mural_black.webp";
-import risco_mural_dark_sky from "@/assets/collections/artisan/risco/risco_mural_dark_sky.webp";
-import risco_mural_fenland from "@/assets/collections/artisan/risco/risco_mural_fenland.webp";
-import risco_mural_mais from "@/assets/collections/artisan/risco/risco_mural_mais.webp";
-import risco_mural_natural from "@/assets/collections/artisan/risco/risco_mural_natural.webp";
-import risco_mural_oryza_grain from "@/assets/collections/artisan/risco/risco_mural_oryza_grain.webp";
-import risco_mural_terracotta from "@/assets/collections/artisan/risco/risco_mural_terracotta.webp";
-import risco_mural_vert_sec from "@/assets/collections/artisan/risco/risco_mural_vert_sec.webp";
 
 import ruma_montaje from "@/assets/collections/artisan/ruma/ruma_montaje.webp";
 import ruma_mural_black from "@/assets/collections/artisan/ruma/ruma_mural_black.webp";
@@ -176,14 +167,6 @@ import corals_mural_st_201820 from "@/assets/collections/casamar/corals/corals_m
 import corals_mural_st_201915 from "@/assets/collections/casamar/corals/corals_mural_st_201915.webp";
 import corals_montaje from "@/assets/collections/casamar/corals/corals_montaje.webp";
 
-import degrade_icon_1 from "@/assets/collections/casamar/degrade/degrade_icon_1.webp";
-import degrade_mural_artful_green from "@/assets/collections/casamar/degrade/degrade_mural_artful_green.webp";
-import degrade_mural_st_201645 from "@/assets/collections/casamar/degrade/degrade_mural_st_201645.webp";
-import degrade_mural_st_201810 from "@/assets/collections/casamar/degrade/degrade_mural_st_201810.webp";
-import degrade_mural_st_201820 from "@/assets/collections/casamar/degrade/degrade_mural_st_201820.webp";
-import degrade_mural_st_201915 from "@/assets/collections/casamar/degrade/degrade_mural_st_201915.webp";
-import degrade_mural_tanger_tan from "@/assets/collections/casamar/degrade/degrade_mural_tanger_tan.webp";
-import degrade_montaje from "@/assets/collections/casamar/degrade/degrade_montaje.webp";
 
 import ethnic_icon_1 from "@/assets/collections/casamar/ethinc/ethnic_icon_1.webp";
 import ethnic_mural_artful_green from "@/assets/collections/casamar/ethinc/ethnic_mural_artful_green.webp";
@@ -1270,67 +1253,6 @@ export const collections: Array<Collection> = [
                 href: "artisan",
             },
             {
-                id: "risco-artisan",
-                title: "Risco",
-                collectionTitle: "Artisan",
-                collectionId: "artisan",
-                icons: [],
-                keywords: ["artisan"],
-                keywordsEn: ["artisan"],
-                variants: [
-                    {
-                        colorName: "Natural",
-                        color: "bg-natural",
-                        montaje: risco_montaje,
-                        mural: risco_mural_natural,
-                        base: true,
-                    },
-                    {
-                        colorName: "Fenland",
-                        color: "bg-fenland",
-                        montaje: risco_montaje,
-                        mural: risco_mural_fenland,
-                    },
-                    {
-                        colorName: "Oryza Grain",
-                        color: "bg-oryza-grain",
-                        montaje: risco_montaje,
-                        mural: risco_mural_oryza_grain,
-                    },
-                    {
-                        colorName: "Terracotta",
-                        color: "bg-terracotta",
-                        montaje: risco_montaje,
-                        mural: risco_mural_terracotta,
-                    },
-                    {
-                        colorName: "Dark Sky",
-                        color: "bg-dark-sky",
-                        montaje: risco_montaje,
-                        mural: risco_mural_dark_sky,
-                    },
-                    {
-                        colorName: "Vert Sec",
-                        color: "bg-vert-sec",
-                        montaje: risco_montaje,
-                        mural: risco_mural_vert_sec,
-                    },
-                    {
-                        colorName: "Maïs",
-                        color: "bg-mais",
-                        montaje: risco_montaje,
-                        mural: risco_mural_mais,
-                    },
-                    {
-                        colorName: "Black",
-                        color: "bg-black",
-                        montaje: risco_montaje,
-                        mural: risco_mural_black,
-                    },
-                ],
-                href: "artisan",
-            },
-            {
                 id: "ruma-artisan",
                 title: "Ruma",
                 collectionTitle: "Artisan",
@@ -1755,63 +1677,6 @@ export const collections: Array<Collection> = [
                         color: "bg-st-201915",
                         montaje: corals_montaje,
                         mural: corals_mural_st_201915,
-                    },
-                ],
-                href: "casamar",
-            },
-            {
-                id: "degrade-casamar",
-                title: "Degradé",
-                collectionTitle: "Casamar",
-                collectionId: "casamar",
-                icons: [degrade_icon_1],
-                keywords: ["abstracto", "vison", "blanco", "claro"],
-                keywordsEn: ["abstract", "mink", "white", "light"],
-                variants: [
-                    {
-                        colorName: "Artful Green",
-                        color: "bg-st-green",
-                        montaje: degrade_montaje,
-                        mural: degrade_mural_artful_green,
-                    },
-                    {
-                        colorName: "Black",
-                        color: "bg-st-black",
-                        montaje: degrade_montaje,
-                        mural: degrade_mural_st_201820,
-                    },
-                    {
-                        colorName: "St 201645",
-                        color: "bg-st-201645",
-                        montaje: degrade_montaje,
-                        mural: degrade_mural_st_201645,
-                        base: true,
-                    },
-                    {
-                        colorName: "St 201810",
-                        color: "bg-st-201810",
-                        montaje: degrade_montaje,
-                        mural: degrade_mural_st_201810,
-                    },
-                    {
-                        colorName: "St 201915",
-                        color: "bg-st-201915",
-                        montaje: degrade_montaje,
-                        mural: degrade_mural_st_201915,
-                        base: true,
-                    },
-                    {
-                        colorName: "St 201820",
-                        color: "bg-st-201820",
-                        montaje: degrade_montaje,
-                        mural: degrade_mural_st_201820,
-                        base: true,
-                    },
-                    {
-                        colorName: "Tanger Tan",
-                        color: "bg-st-tanger",
-                        montaje: degrade_montaje,
-                        mural: degrade_mural_tanger_tan,
                     },
                 ],
                 href: "casamar",

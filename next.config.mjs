@@ -20,6 +20,13 @@ const nextConfig = {
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
   },
+  // Diseños que dejaron de exponerse a la venta (30/10/2026): sus páginas viejas llevan a la colección.
+  async redirects() {
+    return [
+      { source: '/:locale(es|en)/collections/casamar/degrade-casamar', destination: '/:locale/collections/casamar', permanent: true },
+      { source: '/:locale(es|en)/collections/artisan/risco-artisan', destination: '/:locale/collections/artisan', permanent: true },
+    ];
+  },
 };
 
 export default withNextIntl(nextConfig);
