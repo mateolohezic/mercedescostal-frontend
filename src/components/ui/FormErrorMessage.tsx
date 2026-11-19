@@ -8,6 +8,7 @@ interface Props {
     condition: FieldError | boolean | undefined;
     message?: string;
     className?: string;
+    id?: string;
 }
 
 // Si el `message` viene con formato "purchase.errors.X" (o similar con punto),
@@ -29,12 +30,14 @@ function useResolvedMessage(message?: string): string | undefined {
     return message;
 }
 
-export const FormErrorMessage = ({ condition, message, className }: Props) => {
+export const FormErrorMessage = ({ condition, message, className, id }: Props) => {
     const resolved = useResolvedMessage(message);
     return (
         <AnimatePresence>
             {condition && (
                 <motion.p
+                    id={id}
+                    role="alert"
                     initial={{ x: 50, opacity: 0, height: 0 }}
                     animate={{ x: 0, opacity: 1, height: 16 }}
                     exit={{ x: 50, opacity: 0, height: 0, margin: 0 }}
