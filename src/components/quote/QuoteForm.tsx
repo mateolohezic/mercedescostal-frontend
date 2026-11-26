@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { useFieldArray, useForm } from "react-hook-form";
+import { FieldErrors, useFieldArray, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { useLocale, useTranslations } from 'next-intl';
@@ -36,6 +36,7 @@ export const QuoteForm = ({ preselectedMuralId }: Props) => {
         collection: z.string().nonempty(tv('collectionRequired')),
         mural: z.string().nonempty(tv('muralRequired')),
         spaces: z.array(spaceSchema).min(1, tv('spacesMin')),
+        aberturas: z.enum(['si', 'no'], { errorMap: () => ({ message: tv('openingsRequired') }) }),
     });
 
     type Schema = z.infer<typeof schema>;
@@ -68,8 +69,13 @@ export const QuoteForm = ({ preselectedMuralId }: Props) => {
         }
     }, [preselectedMuralId, setValue, isRendered]);
 
+    // Si falta solo la pregunta de aberturas (queda al final del form), llevamos el foco al primer radio.
+    const onInvalid = (errs: FieldErrors<Schema>) => {
+        if (errs.aberturas) document.getElementById('openings-yes')?.focus();
+    };
+
     const onSubmit = async (data: Schema) => {
-        const { name, email, phone, collection, mural, spaces } = data;
+        const { name, email, phone, collection, mural, spaces, aberturas } = data;
 
         const collectionName = collections.find(c => c.id === collection)?.title || "";
         const muralSelected = collections.flatMap(c => c.murales).find(m => m.id === mural);
@@ -91,6 +97,7 @@ export const QuoteForm = ({ preselectedMuralId }: Props) => {
             muralTitle: muralName,
             isPattern,
             spaces: spaces.map(s => ({ widthM: s.largo, heightM: s.alto })),
+            aberturas,
             locale,
             source,
         }).catch(err => {
@@ -118,6 +125,8 @@ export const QuoteForm = ({ preselectedMuralId }: Props) => {
             t('whatsappWalls'),
             ...spaces.map((space, i) => `• ${t('whatsappWall', { number: i + 1, width: formatMeters(space.largo, locale), height: formatMeters(space.alto, locale) })}`),
             '',
+            `${t('whatsappOpenings')} ${aberturas === 'si' ? t('whatsappOpeningsYes') : t('whatsappOpeningsNo')}`,
+            '',
             t('whatsappSource'),
         ];
         const whatsappUrl = buildWhatsAppUrl(lines);
@@ -135,7 +144,7 @@ export const QuoteForm = ({ preselectedMuralId }: Props) => {
     };
 
     return (
-        <form onSubmit={handleSubmit(onSubmit)} className="w-full px-4 lg:px-12 flex flex-col lg:flex-row items-start gap-12 lg:gap-0">
+        <form onSubmit={handleSubmit(onSubmit, onInvalid)} className="w-full px-4 lg:px-12 flex flex-col lg:flex-row items-start gap-12 lg:gap-0">
             <div className="w-full max-w-md grid grid-cols-1 md:grid-cols-1 gap-4">
                 <div className="w-full">
                     <label htmlFor="name" className="md:text-lg">{t('name')}</label>
@@ -238,6 +247,21 @@ export const QuoteForm = ({ preselectedMuralId }: Props) => {
                         <button type="button" onClick={() => append({ largo: 0, alto: 0 })} className="text-sm text-black border border-black px-4 py-1">{t('addWall')}</button>
                     </div>
                 </div>
+                <fieldset className="w-full" aria-describedby={`openings-hint${errors?.aberturas ? ' openings-error' : ''}`}>
+                    <legend className="md:text-lg">{t('openingsQuestion')}</legend>
+                    <p id="openings-hint" className="text-sm text-black/60">{t('openingsHint')}</p>
+                    <div className="mt-2 flex gap-6">
+                        <label className="flex items-center gap-2 cursor-pointer">
+                            <input id="openings-yes" type="radio" value="si" className="size-4 accent-black" aria-invalid={!!errors?.aberturas} aria-describedby={`openings-hint${errors?.aberturas ? ' openings-error' : ''}`} {...register("aberturas")} />
+                            {t('openingsYes')}
+                        </label>
+                        <label className="flex items-center gap-2 cursor-pointer">
+                            <input type="radio" value="no" className="size-4 accent-black" aria-invalid={!!errors?.aberturas} aria-describedby={`openings-hint${errors?.aberturas ? ' openings-error' : ''}`} {...register("aberturas")} />
+                            {t('openingsNo')}
+                        </label>
+                    </div>
+                    <FormErrorMessage id="openings-error" condition={errors?.aberturas} message={errors?.aberturas?.message} />
+                </fieldset>
                 <div className="mt-4 lg:mt-0 w-full text-xl lg:text-base flex justify-center lg:justify-end items-center lg:items-end">
                     <button
                         type="submit"

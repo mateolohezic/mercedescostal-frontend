@@ -19,7 +19,14 @@
     "whatsappPhone": "Phone: {phone}",
     "whatsappWalls": "Walls to cover:",
     "whatsappWall": "Wall {number}: {width} m wide x {height} m high",
-    "whatsappSource": "Sent from the website."
+    "whatsappSource": "Sent from the website.",
+    "openingsQuestion": "Do any of the walls have openings (door, window, arch, etc.)?",
+    "openingsHint": "It helps us calculate the surface to cover.",
+    "openingsYes": "Yes",
+    "openingsNo": "No",
+    "whatsappOpenings": "Openings (door, window, arch, etc.):",
+    "whatsappOpeningsYes": "YES",
+    "whatsappOpeningsNo": "NONE"
   },
   "workWithUs": {
     "fullName": "Full name",
@@ -62,7 +69,8 @@
     "widthRequired": "Width required",
     "heightRequired": "Height required",
     "invalidNumber": "Must be a number",
-    "messageRequired": "Message required"
+    "messageRequired": "Message required",
+    "openingsRequired": "Please tell us if any wall has openings"
   },
   "artScreenQuote": {
     "name": "Name",
