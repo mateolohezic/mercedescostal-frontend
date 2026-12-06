@@ -149,9 +149,14 @@ export const MuralDetailContent = ({ mural, collection }: Props) => {
                             </div>
                         )}
                         {locale === 'es' ? (
-                            <Link href={`/buy?mural=${mural.id}`} className="block w-full text-center px-6 py-4 bg-black font-gillsans font-medium text-white text-lg uppercase hover:bg-black/80 transition-150">
-                                Comprar
-                            </Link>
+                            <div className="flex flex-col gap-3">
+                                <Link href={`/buy?mural=${mural.id}`} className="block w-full text-center px-6 py-4 bg-black font-gillsans font-medium text-white text-lg uppercase hover:bg-black/80 transition-150">
+                                    Comprar
+                                </Link>
+                                <Link href={`/quote?mural=${mural.id}`} className="block w-full text-center px-6 py-3 border border-black/35 font-gillsans text-base uppercase hover:border-black hover:bg-black hover:text-white transition-150">
+                                    Cotizar
+                                </Link>
+                            </div>
                         ) : (
                             <a href="https://wa.me/5491160208460" target="_blank" rel="noopener noreferrer" className="block w-full text-center px-6 py-4 bg-black font-gillsans font-medium text-white text-lg uppercase hover:bg-black/80 transition-150">
                                 Contact Us
