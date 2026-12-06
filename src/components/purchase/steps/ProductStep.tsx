@@ -1,10 +1,8 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
 import { UseFormReturn } from 'react-hook-form';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
-import { motion, AnimatePresence } from 'framer-motion';
 import { collections } from '@/data/collections';
 import { ChevronDownIcon } from '@/icons';
 import { WallInput } from '../WallInput';
@@ -62,25 +60,6 @@ export const ProductStep = ({
   const selectedMural = selectedCollection?.murales.find(m => m.id === selectedMuralId);
   const currentVariant = selectedMural?.variants.find(v => v.colorName === selectedVariant);
 
-  const muralGridRef = useRef<HTMLDivElement>(null);
-
-  // Cuando el usuario elige colección (o si arranca preseleccionada y aún
-  // no hay mural), hacemos scroll suave al grid de murales — UX más fluida
-  // que un select desplegable.
-  const lastScrolledCollection = useRef<string>('');
-  useEffect(() => {
-    if (
-      selectedCollectionId &&
-      selectedCollectionId !== lastScrolledCollection.current &&
-      !selectedMuralId
-    ) {
-      lastScrolledCollection.current = selectedCollectionId;
-      requestAnimationFrame(() => {
-        muralGridRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
-    }
-  }, [selectedCollectionId, selectedMuralId]);
-
   const handleSelectCollection = (id: string) => {
     if (id === selectedCollectionId) return;
     setValue('collectionId', id, { shouldValidate: true });
@@ -129,10 +108,10 @@ export const ProductStep = ({
         )}
       </div>
 
-      {/* Mural — grid visual */}
-      <div ref={muralGridRef} className="space-y-3 scroll-mt-24">
+      {/* Mural — select desplegable (sin fotos) */}
+      <div className="space-y-1.5">
         <div className="flex items-baseline justify-between">
-          <label className="text-xs text-black/50 uppercase tracking-wider">
+          <label htmlFor="mural-select" className="text-xs text-black/50 uppercase tracking-wider">
             {t('mural')}
           </label>
           {selectedCollection && (
@@ -141,58 +120,23 @@ export const ProductStep = ({
             </span>
           )}
         </div>
-
-        {!selectedCollection ? (
-          <div className="border border-dashed border-black/10 py-10 px-4 text-center">
-            <p className="text-sm text-black/40">{t('chooseCollectionFirst')}</p>
-          </div>
-        ) : (
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={selectedCollection.id}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 8 }}
-              transition={{ duration: 0.2 }}
-              className="grid grid-cols-2 md:grid-cols-3 gap-2.5"
-            >
-              {selectedCollection.murales.map(m => {
-                const isSelected = m.id === selectedMuralId;
-                const baseV = m.variants.find(v => v.base) || m.variants[0];
-                return (
-                  <button
-                    key={m.id}
-                    type="button"
-                    onClick={() => handleSelectMural(m.id)}
-                    className={`group relative aspect-[4/5] overflow-hidden bg-gray-50 transition-all duration-150 ${
-                      isSelected ? 'ring-2 ring-black ring-offset-2' : 'hover:opacity-90'
-                    }`}
-                    aria-pressed={isSelected}
-                  >
-                    <Image
-                      src={baseV.mural}
-                      alt={m.title}
-                      fill
-                      sizes="(max-width: 768px) 50vw, 240px"
-                      className={`object-cover transition-transform duration-300 ${
-                        isSelected ? 'scale-105' : 'group-hover:scale-105'
-                      }`}
-                    />
-                    <div
-                      className={`absolute inset-x-0 bottom-0 px-2.5 py-2 text-left font-gillsans text-xs uppercase tracking-wider transition-colors ${
-                        isSelected
-                          ? 'bg-black text-white'
-                          : 'bg-gradient-to-t from-black/70 via-black/30 to-transparent text-white'
-                      }`}
-                    >
-                      {m.title}
-                    </div>
-                  </button>
-                );
-              })}
-            </motion.div>
-          </AnimatePresence>
-        )}
+        <div className="relative">
+          <select
+            id="mural-select"
+            value={selectedMuralId}
+            onChange={e => handleSelectMural(e.target.value)}
+            disabled={!selectedCollection}
+            className="w-full h-12 px-4 pr-10 bg-white border border-black/20 appearance-none font-gillsans focus:border-black focus:outline-none transition-colors cursor-pointer disabled:cursor-not-allowed disabled:bg-black/[0.03] disabled:text-black/40"
+          >
+            <option value="">
+              {selectedCollection ? t('selectMural') : t('chooseCollectionFirst')}
+            </option>
+            {selectedCollection?.murales.map(m => (
+              <option key={m.id} value={m.id}>{m.title}</option>
+            ))}
+          </select>
+          <ChevronDownIcon className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-black/30 pointer-events-none" />
+        </div>
       </div>
 
       {/* Variant image selector */}

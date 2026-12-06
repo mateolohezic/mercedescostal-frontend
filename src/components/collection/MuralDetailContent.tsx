@@ -183,22 +183,8 @@ export const MuralDetailContent = ({ mural, collection }: Props) => {
                         )}
                         {locale === 'es' ? (
                             <div className="flex flex-col gap-3">
-                                {/* Cotizar es el CTA principal — la mayoría de los clientes
-                                    prefieren consultar antes de comprar directo por el ticket alto.
-                                    Comprar online queda visible como opción secundaria para los
-                                    decididos, sin generar fricción al que solo quiere info. */}
-                                <Link
-                                    href={`/quote?mural=${mural.id}`}
-                                    onClick={() => trackClickQuote({
-                                        item_id: mural.id,
-                                        item_name: mural.title,
-                                        item_category: collection.title,
-                                        item_variant: currentVariant.colorName,
-                                    })}
-                                    className="block w-full text-center px-6 py-4 bg-black font-gillsans font-medium text-white text-lg uppercase hover:bg-black/80 transition-150"
-                                >
-                                    Cotizar
-                                </Link>
+                                {/* Comprar es el CTA principal (negro sólido); Cotizar queda
+                                    como opción secundaria con contorno. */}
                                 <Link
                                     href={`/buy?mural=${mural.id}&variant=${encodeURIComponent(currentVariant.colorName)}`}
                                     onClick={() => trackClickBuy({
@@ -213,9 +199,21 @@ export const MuralDetailContent = ({ mural, collection }: Props) => {
                                                 : price)
                                             : undefined,
                                     })}
-                                    className="block w-full text-center px-6 py-3.5 border border-black/25 font-gillsans font-medium text-black/70 text-base uppercase tracking-wide hover:border-black hover:text-black transition-150"
+                                    className="block w-full text-center px-6 py-4 bg-black font-gillsans font-medium text-white text-lg uppercase hover:bg-black/80 transition-150"
                                 >
                                     Comprar online
+                                </Link>
+                                <Link
+                                    href={`/quote?mural=${mural.id}`}
+                                    onClick={() => trackClickQuote({
+                                        item_id: mural.id,
+                                        item_name: mural.title,
+                                        item_category: collection.title,
+                                        item_variant: currentVariant.colorName,
+                                    })}
+                                    className="block w-full text-center px-6 py-3.5 border border-black/25 font-gillsans font-medium text-black/70 text-base uppercase tracking-wide hover:border-black hover:text-black transition-150"
+                                >
+                                    Cotizar
                                 </Link>
                                 <p className="font-sans text-[11px] text-black/40 leading-relaxed text-center pt-1">
                                     Compra online: solo Argentina. Envíos al exterior por cotización.
