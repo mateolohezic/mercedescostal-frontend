@@ -5,8 +5,9 @@ import Link from "next/link";
 import { SoundOnIcon, SoundOffIcon, PlayIcon, PauseIcon } from "@/icons";
 import { useLazyVideo } from "@/hooks/useLazyVideo";
 
-const DESKTOP_SRC = "/assets/portada_video.mp4";
-const MOBILE_SRC = "/assets/portada_video_mobile.mp4";
+// Video anterior: /assets/portada_video.mp4 y /assets/portada_video_mobile.mp4 (siguen en public/assets)
+const DESKTOP_SRC = "/assets/portada_celebrate.mp4";
+const MOBILE_SRC = "/assets/portada_celebrate_mobile.mp4";
 
 export const VideoIntro = () => {
     const { videoRef, containerRef, shouldLoad, isMuted, isPlaying, toggleMute, togglePlayPause } = useLazyVideo({ eager: true });
