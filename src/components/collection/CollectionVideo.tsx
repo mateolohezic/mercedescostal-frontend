@@ -1,13 +1,22 @@
 'use client'
 
+import { useEffect, useState } from "react";
 import { SoundOnIcon, SoundOffIcon, PlayIcon, PauseIcon } from "@/icons";
 import { useLazyVideo } from "@/hooks/useLazyVideo";
 
 interface Props{
     video: string;
+    videoMobile?: string;
 }
 
-export const CollectionVideo = ({video}:Props) => {
+export const CollectionVideo = ({video, videoMobile}:Props) => {
+    const [src, setSrc] = useState<string | null>(videoMobile ? null : video);
+
+    useEffect(() => {
+        if (!videoMobile) return;
+        setSrc(window.matchMedia('(max-width: 768px)').matches ? videoMobile : video);
+    }, [video, videoMobile]);
+
     const { videoRef, containerRef, shouldLoad, isMuted, isPlaying, toggleMute, togglePlayPause } = useLazyVideo();
 
     return (
@@ -29,6 +38,7 @@ export const CollectionVideo = ({video}:Props) => {
                 </button>
             </div>
             <video
+                key={src ?? 'pending'}
                 ref={videoRef}
                 controls={false}
                 playsInline
@@ -38,7 +48,7 @@ export const CollectionVideo = ({video}:Props) => {
                 preload="none"
                 className="size-full object-cover pointer-events-none select-none bg-black/5"
             >
-                { shouldLoad && <source src={video} type="video/mp4" /> }
+                { shouldLoad && src && <source src={src} type="video/mp4" /> }
                 Tu navegador no soporta este video.
             </video>
         </div>

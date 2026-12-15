@@ -1,5 +1,14 @@
 import { Collection } from "@/interfaces";
 
+// Celebrate The Essentials (temporada)
+import celebrate_logo from "@/assets/collections/celebrate_essentials/logo_celebrate_essentials.webp";
+import ce_praderas_cobalto from "@/assets/collections/celebrate_essentials/praderas_cobalto.webp";
+import ce_la_campagne_oxido from "@/assets/collections/celebrate_essentials/la_campagne_oxido.webp";
+import ce_italian_verde from "@/assets/collections/celebrate_essentials/italian_verde.webp";
+import ce_italian_maiz from "@/assets/collections/celebrate_essentials/italian_maiz.webp";
+import ce_geometric_pattern from "@/assets/collections/celebrate_essentials/geometric_pattern.webp";
+import ce_exotic_olive_tone from "@/assets/collections/celebrate_essentials/exotic_olive_tone.webp";
+
 // Artisan
 import abra_montaje from "@/assets/collections/artisan/abra/abra_montaje.webp";
 import abra_mural_black from "@/assets/collections/artisan/abra/abra_mural_black.webp";
@@ -755,6 +764,127 @@ import cuesta_mural_casis from "@/assets/collections/collaborations/casa_foa/cue
 import cuesta_mural_verde from "@/assets/collections/collaborations/casa_foa/cuesta_del_aconquija/cuesta_del_aconquija_mural_verde.webp";
 
 export const collections: Array<Collection> = [
+    {
+        id: "celebrate-the-essentials",
+        title: "Celebrate The Essentials",
+        portrait: ce_praderas_cobalto,
+        video: "/assets/portada_celebrate.mp4",
+        videoMobile: "/assets/portada_celebrate_mobile.mp4",
+        logo: celebrate_logo,
+        date: "2026",
+        technique: "Colores de temporada.",
+        description: "Celebrate The Essentials: seis murales en tonos especiales de temporada.",
+        murales: [
+            {
+                id: "praderas-cobalto-celebrate-the-essentials",
+                title: "Praderas Tono Cobalto",
+                collectionTitle: "Celebrate The Essentials",
+                collectionId: "celebrate-the-essentials",
+                icons: [],
+                keywords: ["paisaje", "azul", "cobalto"],
+                keywordsEn: ["landscape", "blue", "cobalt"],
+                variants: [
+                    {
+                        colorName: "Estándar",
+                        montaje: ce_praderas_cobalto,
+                        mural: ce_praderas_cobalto,
+                        base: true,
+                    }
+                ],
+                href: "celebrate-the-essentials",
+            },
+            {
+                id: "la-campagne-oxido-celebrate-the-essentials",
+                title: "La Campagne Tono Óxido",
+                collectionTitle: "Celebrate The Essentials",
+                collectionId: "celebrate-the-essentials",
+                icons: [],
+                keywords: ["paisaje", "arquitectura", "oxido", "terracota"],
+                keywordsEn: ["landscape", "architecture", "rust", "terracotta"],
+                variants: [
+                    {
+                        colorName: "Estándar",
+                        montaje: ce_la_campagne_oxido,
+                        mural: ce_la_campagne_oxido,
+                        base: true,
+                    }
+                ],
+                href: "celebrate-the-essentials",
+            },
+            {
+                id: "italian-verde-celebrate-the-essentials",
+                title: "Italian Verde",
+                collectionTitle: "Celebrate The Essentials",
+                collectionId: "celebrate-the-essentials",
+                icons: [],
+                keywords: ["paisaje", "verde"],
+                keywordsEn: ["landscape", "green"],
+                variants: [
+                    {
+                        colorName: "Estándar",
+                        montaje: ce_italian_verde,
+                        mural: ce_italian_verde,
+                        base: true,
+                    }
+                ],
+                href: "celebrate-the-essentials",
+            },
+            {
+                id: "italian-maiz-celebrate-the-essentials",
+                title: "Italian Maíz",
+                collectionTitle: "Celebrate The Essentials",
+                collectionId: "celebrate-the-essentials",
+                icons: [],
+                keywords: ["paisaje", "maiz", "dorado"],
+                keywordsEn: ["landscape", "corn", "golden"],
+                variants: [
+                    {
+                        colorName: "Estándar",
+                        montaje: ce_italian_maiz,
+                        mural: ce_italian_maiz,
+                        base: true,
+                    }
+                ],
+                href: "celebrate-the-essentials",
+            },
+            {
+                id: "geometric-pattern-celebrate-the-essentials",
+                title: "Geometric Pattern",
+                collectionTitle: "Celebrate The Essentials",
+                collectionId: "celebrate-the-essentials",
+                icons: [],
+                keywords: ["patron", "geometrico", "rayas"],
+                keywordsEn: ["pattern", "geometric", "stripes"],
+                variants: [
+                    {
+                        colorName: "Estándar",
+                        montaje: ce_geometric_pattern,
+                        mural: ce_geometric_pattern,
+                        base: true,
+                    }
+                ],
+                href: "celebrate-the-essentials",
+            },
+            {
+                id: "exotic-olive-tone-celebrate-the-essentials",
+                title: "Exotic Olive Tone",
+                collectionTitle: "Celebrate The Essentials",
+                collectionId: "celebrate-the-essentials",
+                icons: [],
+                keywords: ["animales", "botanico", "oliva", "verde"],
+                keywordsEn: ["animals", "botanical", "olive", "green"],
+                variants: [
+                    {
+                        colorName: "Estándar",
+                        montaje: ce_exotic_olive_tone,
+                        mural: ce_exotic_olive_tone,
+                        base: true,
+                    }
+                ],
+                href: "celebrate-the-essentials",
+            },
+        ],
+    },
     {
         id: "artisan",
         title: "Artisan",

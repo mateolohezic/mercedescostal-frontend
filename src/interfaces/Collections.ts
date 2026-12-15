@@ -33,6 +33,8 @@ export interface Collection {
     title: string;
     portrait: StaticImageData|string;
     video?: string;
+    videoMobile?: string;
+    logo?: StaticImageData;
     date: string;
     technique: string;
     description: string;

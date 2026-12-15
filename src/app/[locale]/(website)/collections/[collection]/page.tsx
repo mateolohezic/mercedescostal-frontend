@@ -84,10 +84,14 @@ export default async function CollectionPage({ params }: Props) {
             <section className="w-full px-4 lg:px-12 flex flex-col justify-center items-center gap-8 lg:gap-4">
                 <div className="w-full aspect-video relative">
                     <div className="size-full flex justify-center items-center text-center absolute top-0 left-0 z-40 pointer-events-none">
-                        <span className="text-white font-gillsans font-light text-3xl uppercase"><span className="text-opacity-75">{t('collection')}</span> <b className="font-medium">{foundCollection.title}</b></span>
+                        {foundCollection.logo ?
+                            <Image src={foundCollection.logo} alt={foundCollection.title} sizes="(max-width: 1024px) 70vw, 40vw" className="w-[70%] lg:w-[40%] h-auto object-contain drop-shadow-[0_2px_12px_rgba(0,0,0,0.35)]" />
+                        :
+                            <span className="text-white font-gillsans font-light text-3xl uppercase"><span className="text-opacity-75">{t('collection')}</span> <b className="font-medium">{foundCollection.title}</b></span>
+                        }
                     </div>
                     {foundCollection.video ? (
-                        <CollectionVideo video={foundCollection.video}/>
+                        <CollectionVideo video={foundCollection.video} videoMobile={foundCollection.videoMobile}/>
                     ) : (
                         <Image priority src={foundCollection.portrait} alt={`${t('collection')} ${foundCollection.title}`} sizes="100vw" className="w-full aspect-video object-cover"/>
                     )}

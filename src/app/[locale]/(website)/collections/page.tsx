@@ -58,17 +58,21 @@ export default async function CollectionsPage({ params }: { params: Promise<{ lo
                     <Link key={collections[0].id} href={`/collections/${collections[0].id}`} className="w-full block aspect-video overflow-hidden relative group col-span-2">
                         {collections[0].video ?
                             <div className="absolute top-0 left-0 z-0 size-full">
-                                <CollectionVideo video={collections[0].video} />
+                                <CollectionVideo video={collections[0].video} videoMobile={collections[0].videoMobile} />
                             </div>
                         :
                             <Image priority src={collections[0].portrait} alt={`Portada de colección ${collections[0].title}`} sizes="100vw" className="size-full object-cover group-hover:scale-[1.025] absolute top-0 left-0 z-0 transition-all duration-300"/>
                         }
                         <div className="size-full bg-black/20 absolute top-0 left-0 z-10 transition-150" />
                         <div className="size-full flex flex-col justify-center items-center relative z-20">
-                            <h3 className="font-gillsans font-light text-white text-center text-sm lg:text-3xl uppercase">
-                                <span className="text-white/75">{tc('collection')}</span>{" "}
-                                <b className="font-medium block lg:inline">{collections[0].title}</b>
-                            </h3>
+                            {collections[0].logo ?
+                                <Image src={collections[0].logo} alt={collections[0].title} sizes="(max-width: 1024px) 70vw, 40vw" className="w-[70%] lg:w-[40%] h-auto object-contain drop-shadow-[0_2px_12px_rgba(0,0,0,0.35)]" />
+                            :
+                                <h3 className="font-gillsans font-light text-white text-center text-sm lg:text-3xl uppercase">
+                                    <span className="text-white/75">{tc('collection')}</span>{" "}
+                                    <b className="font-medium block lg:inline">{collections[0].title}</b>
+                                </h3>
+                            }
                         </div>
                     </Link>
                 )}
