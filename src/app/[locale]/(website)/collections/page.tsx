@@ -58,7 +58,7 @@ export default async function CollectionsPage({ params }: { params: Promise<{ lo
                     <Link key={collections[0].id} href={`/collections/${collections[0].id}`} className="w-full block aspect-video overflow-hidden relative group col-span-2">
                         {collections[0].video ?
                             <div className="absolute top-0 left-0 z-0 size-full">
-                                <CollectionVideo video={collections[0].video} videoMobile={collections[0].videoMobile} />
+                                <CollectionVideo video={collections[0].video} videoMobile={collections[0].videoMobile} startAt={collections[0].id === 'celebrate-the-essentials' ? 13 : undefined} />
                             </div>
                         :
                             <Image priority src={collections[0].portrait} alt={`Portada de colección ${collections[0].title}`} sizes="100vw" className="size-full object-cover group-hover:scale-[1.025] absolute top-0 left-0 z-0 transition-all duration-300"/>

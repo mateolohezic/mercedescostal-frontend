@@ -849,7 +849,7 @@ export const collections: Array<Collection> = [
             },
             {
                 id: "geometric-pattern-celebrate-the-essentials",
-                title: "Geometric Pattern",
+                title: "Geometric",
                 collectionTitle: "Celebrate The Essentials",
                 collectionId: "celebrate-the-essentials",
                 icons: [],
@@ -871,8 +871,8 @@ export const collections: Array<Collection> = [
                 collectionTitle: "Celebrate The Essentials",
                 collectionId: "celebrate-the-essentials",
                 icons: [],
-                keywords: ["animales", "botanico", "oliva", "verde"],
-                keywordsEn: ["animals", "botanical", "olive", "green"],
+                keywords: ["patron", "animales", "botanico", "oliva", "verde"],
+                keywordsEn: ["pattern", "animals", "botanical", "olive", "green"],
                 variants: [
                     {
                         colorName: "Estándar",

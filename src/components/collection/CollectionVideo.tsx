@@ -7,9 +7,10 @@ import { useLazyVideo } from "@/hooks/useLazyVideo";
 interface Props{
     video: string;
     videoMobile?: string;
+    startAt?: number;
 }
 
-export const CollectionVideo = ({video, videoMobile}:Props) => {
+export const CollectionVideo = ({video, videoMobile, startAt}:Props) => {
     const [src, setSrc] = useState<string | null>(videoMobile ? null : video);
 
     useEffect(() => {
@@ -18,6 +19,20 @@ export const CollectionVideo = ({video, videoMobile}:Props) => {
     }, [video, videoMobile]);
 
     const { videoRef, containerRef, shouldLoad, isMuted, isPlaying, toggleMute, togglePlayPause } = useLazyVideo();
+
+    useEffect(() => {
+        const v = videoRef.current;
+        if (!v || !startAt) return;
+        const seek = () => { if (v.currentTime < startAt) v.currentTime = startAt; };
+        const restart = () => { v.currentTime = startAt; v.play().catch(() => {}); };
+        v.addEventListener('loadedmetadata', seek);
+        v.addEventListener('ended', restart);
+        if (v.readyState >= 1) seek();
+        return () => {
+            v.removeEventListener('loadedmetadata', seek);
+            v.removeEventListener('ended', restart);
+        };
+    }, [startAt, src, shouldLoad, videoRef]);
 
     return (
         <div ref={containerRef} className="w-full aspect-video relative">
@@ -44,7 +59,7 @@ export const CollectionVideo = ({video, videoMobile}:Props) => {
                 playsInline
                 autoPlay
                 muted
-                loop
+                loop={!startAt}
                 preload="none"
                 className="size-full object-cover pointer-events-none select-none bg-black/5"
             >
