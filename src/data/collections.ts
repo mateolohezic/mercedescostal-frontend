@@ -3,11 +3,17 @@ import { Collection } from "@/interfaces";
 // Celebrate The Essentials (temporada)
 import celebrate_logo from "@/assets/collections/celebrate_essentials/logo_celebrate_essentials.webp";
 import ce_praderas_cobalto from "@/assets/collections/celebrate_essentials/praderas_cobalto.webp";
+import ce_praderas_cobalto_mural from "@/assets/collections/celebrate_essentials/praderas_cobalto_mural.webp";
 import ce_la_campagne_oxido from "@/assets/collections/celebrate_essentials/la_campagne_oxido.webp";
+import ce_la_campagne_oxido_mural from "@/assets/collections/celebrate_essentials/la_campagne_oxido_mural.webp";
 import ce_italian_verde from "@/assets/collections/celebrate_essentials/italian_verde.webp";
+import ce_italian_verde_mural from "@/assets/collections/celebrate_essentials/italian_verde_mural.webp";
 import ce_italian_maiz from "@/assets/collections/celebrate_essentials/italian_maiz.webp";
+import ce_italian_maiz_mural from "@/assets/collections/celebrate_essentials/italian_maiz_mural.webp";
 import ce_geometric_pattern from "@/assets/collections/celebrate_essentials/geometric_pattern.webp";
+import ce_geometric_pattern_mural from "@/assets/collections/celebrate_essentials/geometric_pattern_mural.webp";
 import ce_exotic_olive_tone from "@/assets/collections/celebrate_essentials/exotic_olive_tone.webp";
+import ce_exotic_olive_tone_mural from "@/assets/collections/celebrate_essentials/exotic_olive_tone_mural.webp";
 
 // Artisan
 import abra_montaje from "@/assets/collections/artisan/abra/abra_montaje.webp";
@@ -787,7 +793,7 @@ export const collections: Array<Collection> = [
                     {
                         colorName: "Estándar",
                         montaje: ce_praderas_cobalto,
-                        mural: ce_praderas_cobalto,
+                        mural: ce_praderas_cobalto_mural,
                         base: true,
                     }
                 ],
@@ -805,7 +811,7 @@ export const collections: Array<Collection> = [
                     {
                         colorName: "Estándar",
                         montaje: ce_la_campagne_oxido,
-                        mural: ce_la_campagne_oxido,
+                        mural: ce_la_campagne_oxido_mural,
                         base: true,
                     }
                 ],
@@ -823,7 +829,7 @@ export const collections: Array<Collection> = [
                     {
                         colorName: "Estándar",
                         montaje: ce_italian_verde,
-                        mural: ce_italian_verde,
+                        mural: ce_italian_verde_mural,
                         base: true,
                     }
                 ],
@@ -841,7 +847,7 @@ export const collections: Array<Collection> = [
                     {
                         colorName: "Estándar",
                         montaje: ce_italian_maiz,
-                        mural: ce_italian_maiz,
+                        mural: ce_italian_maiz_mural,
                         base: true,
                     }
                 ],
@@ -859,7 +865,7 @@ export const collections: Array<Collection> = [
                     {
                         colorName: "Estándar",
                         montaje: ce_geometric_pattern,
-                        mural: ce_geometric_pattern,
+                        mural: ce_geometric_pattern_mural,
                         base: true,
                     }
                 ],
@@ -877,7 +883,7 @@ export const collections: Array<Collection> = [
                     {
                         colorName: "Estándar",
                         montaje: ce_exotic_olive_tone,
-                        mural: ce_exotic_olive_tone,
+                        mural: ce_exotic_olive_tone_mural,
                         base: true,
                     }
                 ],
